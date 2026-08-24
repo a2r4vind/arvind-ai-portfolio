@@ -51,13 +51,13 @@ export default function Home() {
       <div className="absolute inset-0 z-10 pointer-events-none flex flex-col justify-between p-4 md:p-8">
         {/* TOP STATUS DOCK BAR */}
         <header className="w-full flex justify-between items-center pointer-events-auto">
-          <div className="flex items-center space-x-3 glass-panel px-4 py-2 rounded-lg shadow-glow-cyan">
+          <div className="flex items-center space-x-3 bg-slate-900/80 border border-cyan-400/20 backdrop-blur-md px-4 py-2 rounded-lg shadow-glow-cyan">
             <div className="w-1.5 h-1.5 rounded-full bg-cyan-cyber animate-ping" />
             <span className="font-mono text-[10px] md:text-xs tracking-wider text-white">
               ARVIND VERMA // SYSTEMS ENG ARCHITECT
             </span>
           </div>
-          <div className="glass-panel px-4 py-2 rounded-lg text-[10px] md:text-xs font-mono text-violet-quantumLilac">
+          <div className="bg-slate-900/80 border border-cyan-400/20 backdrop-blur-md px-4 py-2 rounded-lg text-[10px] md:text-xs font-mono text-violet-quantumLilac">
             TARGET_CTC: <span className="text-emerald-400">12+ LPA OPTIMAL</span>
           </div>
         </header>
@@ -152,7 +152,7 @@ export default function Home() {
         </nav>
 
         {/* BOTTOM MATRIX TELEMETRY CONSOLE ANCHOR */}
-        <footer className="w-full sm:w-80 md:w-96 pointer-events-auto glass-panel p-5 rounded-xl shadow-glow-combined transition-all duration-500 z-20">
+        <footer className="w-full sm:w-80 md:w-96 pointer-events-auto bg-slate-900/80 border border-cyan-400/20 backdrop-blur-md p-5 rounded-xl shadow-glow-combined transition-all duration-500 z-20">
           <div className="flex items-center space-x-2 text-cyan-cyber font-mono text-[10px] mb-2">
             <Activity className="w-3.5 h-3.5 animate-pulse" />
             <span>TELEMETRY STAGE: {activeZone.toUpperCase()}</span>
