@@ -37,7 +37,7 @@ export default function TerminalConsole({ isOpen, onClose }: TerminalConsoleProp
                     "Available Command Matrix:",
                     "  about          - Displays Arvind's profile overview and goals",
                     "  skills         - Prints verified AI/ML framework proficiencies",
-                    "  metrics        - Returns target target metrics and CTC parameters",
+                    "  metrics        - Returns target metrics and compensation telemetry",
                     "  clear          - Flushes the terminal history console stream",
                 ];
                 break;
@@ -61,7 +61,7 @@ export default function TerminalConsole({ isOpen, onClose }: TerminalConsoleProp
             case "metrics":
                 response = [
                     "&gt; COMPENSATION AND LOGISTICS TELEMETRY:",
-                    "  - Expected Target: 12+ LPA Base CTC Bracket",
+                    "  - Compensation Bracket // Standard Market Tier-1 Core Engineering",
                     "  - Segment Targets: Tier-1 GCC Tech Hubs (India)",
                     "  - Availability: Immediate Onboarding Verification Clear"
                 ];

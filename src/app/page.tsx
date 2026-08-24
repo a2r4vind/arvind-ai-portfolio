@@ -58,7 +58,7 @@ export default function Home() {
             </span>
           </div>
           <div className="bg-slate-900/80 border border-cyan-400/20 backdrop-blur-md px-4 py-2 rounded-lg text-[10px] md:text-xs font-mono text-violet-quantumLilac">
-            TARGET_CTC: <span className="text-emerald-400">12+ LPA OPTIMAL</span>
+            LOC_NODE // <span className="text-emerald-400">INDIA TECH HUB</span>
           </div>
         </header>
 
@@ -72,7 +72,7 @@ export default function Home() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: -15 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
-                className="pointer-events-auto w-full max-w-5xl max-h-full overflow-y-auto custom-scrollbar px-2 py-1"
+                className="pointer-events-auto w-full max-w-7xl max-h-full overflow-y-auto custom-scrollbar px-2 py-1"
               >
                 <div className="flex items-center justify-between mb-3 px-2">
                   <div className="flex items-center gap-2 font-mono text-xs text-cyan-cyber">
@@ -152,7 +152,7 @@ export default function Home() {
         </nav>
 
         {/* BOTTOM MATRIX TELEMETRY CONSOLE ANCHOR */}
-        <footer className="w-full sm:w-80 md:w-96 pointer-events-auto bg-slate-900/80 border border-cyan-400/20 backdrop-blur-md p-5 rounded-xl shadow-glow-combined transition-all duration-500 z-20">
+        <footer className="w-full sm:w-96 md:w-[440px] pointer-events-auto bg-slate-900/80 border border-cyan-400/20 backdrop-blur-md p-5 rounded-xl shadow-glow-combined transition-all duration-500 z-20">
           <div className="flex items-center space-x-2 text-cyan-cyber font-mono text-[10px] mb-2">
             <Activity className="w-3.5 h-3.5 animate-pulse" />
             <span>TELEMETRY STAGE: {activeZone.toUpperCase()}</span>
@@ -166,13 +166,13 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
               >
-                <h1 className="text-xl font-bold tracking-tight text-gradient-cyan-violet font-sans">
+                <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-gradient-cyan-violet font-sans">
                   Arvind Kumar Verma
                 </h1>
-                <p className="text-xs text-slate-300 mt-1">
+                <p className="text-sm text-slate-300 mt-1">
                   B.Tech CSE - Artificial Intelligence & Machine Learning (June 2026)
                 </p>
-                <p className="text-[11px] text-cyan-cyber font-mono mt-2 animate-pulse">
+                <p className="text-xs text-cyan-cyber font-mono mt-2 animate-pulse">
                   &gt; Interacting enabled: drag node fabric to explore workspace layout
                 </p>
               </motion.div>
@@ -186,18 +186,18 @@ export default function Home() {
                 exit={{ opacity: 0, y: -10 }}
                 className="space-y-2"
               >
-                <div className="text-[11px] flex justify-between font-mono text-slate-300">
+                <div className="text-xs md:text-sm flex justify-between font-mono text-slate-300">
                   <span>LLM Training & Tuning</span>
                   <span className="text-cyan-cyber">95%</span>
                 </div>
-                <div className="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
                   <div className="bg-cyan-cyber h-full w-[95%]" />
                 </div>
-                <div className="text-[11px] flex justify-between font-mono text-slate-300 pt-1">
+                <div className="text-xs md:text-sm flex justify-between font-mono text-slate-300 pt-1">
                   <span>MLOps Infrastructure</span>
                   <span className="text-violet-quantumLilac">88%</span>
                 </div>
-                <div className="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
                   <div className="bg-violet-quantum h-full w-[88%]" />
                 </div>
               </motion.div>
@@ -210,10 +210,10 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
               >
-                <h3 className="text-xs font-bold text-white tracking-wide uppercase">
+                <h3 className="text-sm md:text-base font-bold text-white tracking-wide uppercase">
                   Distributed Training Parallelism
                 </h3>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-xs md:text-sm text-slate-400 mt-1">
                   Optimizing cluster nodes pipeline metrics to prevent bottleneck latency spikes.
                 </p>
                 <span className="inline-block mt-2 text-[9px] bg-violet-quantum/30 text-white font-mono px-2 py-0.5 rounded border border-violet-quantum/50">
@@ -228,7 +228,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="bg-black/60 p-2.5 rounded-lg font-mono text-[11px] text-emerald-400 border border-emerald-500/10"
+                className="bg-black/60 p-2.5 rounded-lg font-mono text-xs text-emerald-400 border border-emerald-500/10"
               >
                 <p className="text-white/40">$ query user --gcc-eligibility</p>
                 <p>&gt; Data Validation: SECURE</p>

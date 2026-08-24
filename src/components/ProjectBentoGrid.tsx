@@ -48,7 +48,7 @@ const bentoItems = [
 
 export default function ProjectBentoGrid() {
     return (
-        <div className="w-full max-w-5xl mx-auto p-1">
+        <div className="w-full max-w-7xl mx-auto p-1">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[220px]">
                 {bentoItems.map((item) => {
                     const Icon = item.icon;
