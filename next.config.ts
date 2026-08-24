@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'export', // Forces Next.js to compile down to raw HTML/CSS/JS files
+  output: 'export', // Directs Next.js to compile down to raw static HTML/CSS asset sheets
+  basePath: '/arvind-ai-portfolio', // Directs the browser to fetch assets from your exact repo subpath
+  assetPrefix: '/arvind-ai-portfolio/', // Forces correct routing for styles, scripts, and media streams
   images: {
-    unoptimized: true, // Required for static web server environments
+    unoptimized: true, // Standard override required for hosting on GitHub Pages
   },
 };
 
