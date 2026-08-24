@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, Cpu, Layers, User, Activity, X } from "lucide-react";
+import { Terminal, Cpu, Layers, User, Activity, X, Mail } from "lucide-react";
 import Spline from "@/components/3d/SplineScene";
 import TerminalConsole from "@/components/TerminalConsole";
 import ProjectBentoGrid from "@/components/ProjectBentoGrid";
+import ContactFormNode from "@/components/ContactFormNode";
 
 export default function Home() {
   const [activeZone, setActiveZone] = useState("Hero");
@@ -62,7 +63,7 @@ export default function Home() {
           </div>
         </header>
 
-        {/* CENTER VIEWING PANEL MODAL CONTEXT (PROJECTS / SKILLS / TERMINAL) */}
+        {/* CENTER VIEWING PANEL MODAL CONTEXT (PROJECTS / SKILLS / TERMINAL / CONTACT) */}
         <div className="flex-1 flex items-center justify-center pointer-events-none my-4 max-h-[calc(100vh-220px)] overflow-hidden">
           <AnimatePresence mode="wait">
             {(activeZone === "Projects" || activeZone === "Skills") && (
@@ -83,7 +84,7 @@ export default function Home() {
                   </div>
                   <button
                     onClick={() => setActiveZone("Hero")}
-                    className="p-1.5 rounded-lg bg-obsidian-800/80 hover:bg-obsidian-700 text-slate-400 hover:text-white border border-white/10 transition-colors"
+                    className="p-1.5 rounded-lg bg-obsidian-800/80 hover:bg-obsidian-700 text-slate-400 hover:text-white border border-white/10 transition-colors cursor-pointer"
                     title="Return to Core Identity"
                   >
                     <X className="w-4 h-4" />
@@ -111,7 +112,7 @@ export default function Home() {
                   </div>
                   <button
                     onClick={() => setActiveZone("Hero")}
-                    className="p-1.5 rounded-lg bg-obsidian-800/80 hover:bg-obsidian-700 text-slate-400 hover:text-white border border-white/10 transition-colors"
+                    className="p-1.5 rounded-lg bg-obsidian-800/80 hover:bg-obsidian-700 text-slate-400 hover:text-white border border-white/10 transition-colors cursor-pointer"
                     title="Close Terminal"
                   >
                     <X className="w-4 h-4" />
@@ -120,16 +121,45 @@ export default function Home() {
                 <TerminalConsole isOpen={true} onClose={() => setActiveZone("Hero")} />
               </motion.div>
             )}
+
+            {activeZone === "Contact" && (
+              <motion.div
+                key="contact-modal"
+                initial={{ opacity: 0, scale: 0.96, y: 15 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: -15 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="pointer-events-auto w-full max-w-4xl max-h-full overflow-y-auto custom-scrollbar px-2 py-1"
+              >
+                <div className="flex items-center justify-between mb-3 px-2">
+                  <div className="flex items-center gap-2 font-mono text-xs text-cyan-cyber">
+                    <Mail className="w-4 h-4 animate-pulse" />
+                    <span className="tracking-widest uppercase font-bold">
+                      DIRECT TRANSMISSION GATEWAY
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setActiveZone("Hero")}
+                    className="p-1.5 rounded-lg bg-obsidian-800/80 hover:bg-obsidian-700 text-slate-400 hover:text-white border border-white/10 transition-colors cursor-pointer"
+                    title="Return to Core Identity"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <ContactFormNode onClose={() => setActiveZone("Hero")} />
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
 
         {/* RIGHT METADATA NAVIGATION PANEL TERMINAL */}
-        <nav className="absolute right-4 md:right-8 top-1/3 flex flex-col space-y-4 pointer-events-auto z-20">
+        <nav className="absolute right-4 md:right-8 top-1/4 md:top-1/3 flex flex-col space-y-3 pointer-events-auto z-20">
           {[
             { id: "Hero", icon: User, label: "CORE IDENTITY" },
             { id: "Skills", icon: Cpu, label: "AI PIPELINES" },
             { id: "Projects", icon: Layers, label: "NEURAL NETWORK PROJ" },
             { id: "Terminal", icon: Terminal, label: "SYS MANAGEMENT" },
+            { id: "Contact", icon: Mail, label: "COMMUNICATION NODE" },
           ].map((zone) => {
             const Icon = zone.icon;
             return (
@@ -233,6 +263,25 @@ export default function Home() {
                 <p className="text-white/40">$ query user --gcc-eligibility</p>
                 <p>&gt; Data Validation: SECURE</p>
                 <p>&gt; System Status: OPEN FOR HIRING PIPELINE</p>
+              </motion.div>
+            )}
+
+            {activeZone === "Contact" && (
+              <motion.div
+                key="contact"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+              >
+                <h3 className="text-sm md:text-base font-bold text-white tracking-wide uppercase">
+                  Direct Pipeline Transmission
+                </h3>
+                <p className="text-xs md:text-sm text-slate-300 mt-1">
+                  Ready to deploy AI and systems engineering solutions. Direct dispatch active.
+                </p>
+                <span className="inline-block mt-2 text-[9px] bg-emerald-500/20 text-emerald-400 font-mono px-2 py-0.5 rounded border border-emerald-500/30">
+                  ONLINE & ACCEPTING SIGNALS
+                </span>
               </motion.div>
             )}
           </AnimatePresence>
