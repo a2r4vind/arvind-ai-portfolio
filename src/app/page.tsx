@@ -1,12 +1,21 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal, Cpu, Layers, User, Activity, X, Mail } from "lucide-react";
-import Spline from "@/components/3d/SplineScene";
 import TerminalConsole from "@/components/TerminalConsole";
 import ProjectBentoGrid from "@/components/ProjectBentoGrid";
 import ContactFormNode from "@/components/ContactFormNode";
+
+const AvatarCanvas = dynamic(() => import("@/components/3d/AvatarCanvas"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center">
+      <div className="w-8 h-8 border-2 border-cyan-cyber border-t-transparent rounded-full animate-spin" />
+    </div>
+  ),
+});
 
 export default function Home() {
   const [activeZone, setActiveZone] = useState("Hero");
@@ -42,9 +51,11 @@ export default function Home() {
 
       {/* CORE WEBGL INTERACTIVE CANVAS ENGINE CONTAINER */}
       <div className="absolute inset-0 w-full h-full z-0 pointer-events-auto">
-        <Spline
-          scene="https://spline.design"
-          onLoad={() => console.log("WebGL 3D Environment Instance Loaded.")}
+        <AvatarCanvas
+          onLoad={() => {
+            console.log("3D Interactive Avatar Canvas Initialized.");
+            setLoading(false);
+          }}
         />
       </div>
 
